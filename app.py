@@ -4,151 +4,187 @@ import plotly.express as px
 import plotly.graph_objects as go
 from sklearn.cluster import KMeans
 
-# 1. SETTING HALAMAN (Layout Wide & Tema Daisy)
+# 1. SETTING HALAMAN (Layout Wide & Tema Dark Masculine)
 st.set_page_config(
-    page_title="EduAnalytics - Desta Saputri",
-    page_icon="🌼",
+    page_title="EduAnalytics - M. Faiz Al Hariri",
+    page_icon="🚀",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
-# 2. CSS CUSTOM UNTUK TAMPILAN GIRLY (Soft Pink & Daisy Vibes)
+# 2. CSS CUSTOM UNTUK TEMA COWO (Dark Blue Cyber Style)
 st.markdown("""
     <style>
-    /* Mengubah background utama menjadi soft pink */
+    /* Background utama dark navy */
     .stApp {
-        background-color: #FFF0F5; /* LavenderBlush */
+        background-color: #0f172a; /* Dark navy */
+        color: white;
     }
     
-    /* Style Kartu Metric dengan sentuhan pink */
+    /* Metric card style maskulin */
     div[data-testid="metric-container"] {
-        background: white;
+        background: #1e293b;
         padding: 20px;
-        border-radius: 15px;
-        box-shadow: 0 4px 15px rgba(255, 105, 180, 0.15); /* Shadow pink lembut */
-        border: 1px solid #ffe4e1;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 123, 255, 0.2);
+        border: 1px solid #1d4ed8;
         transition: transform 0.3s ease;
     }
     
     div[data-testid="metric-container"]:hover {
         transform: translateY(-5px);
-        border-left: 5px solid #ff69b4; /* Hot pink saat di-hover */
+        border-left: 5px solid #3b82f6;
     }
 
-    /* Mempercantik judul dengan warna deep pink */
+    /* Judul tegas & bold */
     h1, h2, h3 {
-        color: #d81b60;
-        font-weight: 800 !important;
+        color: #3b82f6;
+        font-weight: 900 !important;
+    }
+
+    /* Sidebar dark */
+    section[data-testid="stSidebar"] {
+        background-color: #111827;
     }
     </style>
     """, unsafe_allow_html=True)
 
-# 3. FUNGSI LOAD DATA (KHUSUS EXCEL)
+# 3. FUNGSI LOAD DATA
 @st.cache_data
 def load_data():
     try:
-        # Membaca data.xlsx
         df = pd.read_excel("data.xlsx")
         return df
-    except Exception as e:
+    except:
         return None
 
 df = load_data()
 
-# --- HEADER & SIDEBAR ---
+# --- SIDEBAR ---
 with st.sidebar:
-    # Menggunakan ikon bunga daisy
-    st.image("https://cdn-icons-png.flaticon.com/512/869/869840.png", width=80)
-    st.title("🌸 EduDash")
-    st.markdown("**Desta Saputri**")
-    st.markdown("**NIM:** 06111282429040")
+    st.image("https://cdn-icons-png.flaticon.com/512/3135/3135715.png", width=80)
+    st.title("⚡ EduDash Pro")
+    st.markdown("**M. Faiz Al Hariri**")
+    st.markdown("**NIM:** 06111382429077")
     st.markdown("---")
-    st.markdown("### 🛠️ Control Panel")
+    st.markdown("### 🎛 Control Panel")
     show_raw = st.checkbox("Tampilkan Data Mentah")
-    st.info("Gunakan menu ini untuk memfilter tampilan dashboard utama.")
+    st.info("Gunakan kontrol ini untuk mengatur tampilan dashboard.")
 
 # --- PROSES DATA ---
 if df is not None:
-    # Cari kolom soal
+
     soal_cols = [col for col in df.columns if "soal" in col.lower()]
     df['Skor_Total'] = df[soal_cols].sum(axis=1)
-    
-    # Header Utama
-    st.title("🌼 Student Performance Insight")
-    st.markdown("Dashboard analisis kompetensi siswa berbasis kecerdasan buatan (K-Means Clustering).")
-    
-    # --- SECTION 1: KPI CARDS ---
+
+    st.title("🚀 Student Performance Intelligence")
+    st.markdown("Dashboard analisis performa siswa berbasis AI Clustering & Data Visualization.")
+
+    # KPI CARDS
     c1, c2, c3, c4 = st.columns(4)
     with c1:
         st.metric("Total Partisipan", f"{len(df)} Siswa", delta="Active")
     with c2:
         st.metric("Rata-rata Skor", f"{df['Skor_Total'].mean():.2f}")
     with c3:
-        st.metric("Pencapaian Tertinggi", f"{df['Skor_Total'].max()}")
+        st.metric("Skor Tertinggi", f"{df['Skor_Total'].max()}")
     with c4:
         st.metric("Standar Deviasi", f"{df['Skor_Total'].std():.2f}")
 
     st.divider()
 
-    # --- SECTION 2: TABS VISUALISASI MEWAH ---
-    tab1, tab2, tab3 = st.tabs(["🚀 Performance Analytics", "📊 Detail Soal", "🤖 AI Segmentation"])
+    tab1, tab2, tab3 = st.tabs(["📈 Performance", "📊 Analisis Soal", "🤖 AI Segmentation"])
 
+    # TAB 1
     with tab1:
         col_a, col_b = st.columns([2, 1])
         with col_a:
-            st.subheader("Distribusi Performa Keseluruhan")
-            # Mengubah warna grafik menjadi hot pink
-            fig_dist = px.histogram(df, x="Skor_Total", nbins=10, 
-                                   color_discrete_sequence=['#ff69b4'],
-                                   marginal="violin") 
-            fig_dist.update_layout(plot_bgcolor='rgba(0,0,0,0)', paper_bgcolor='rgba(0,0,0,0)')
+            st.subheader("Distribusi Skor Total")
+            fig_dist = px.histogram(
+                df, 
+                x="Skor_Total", 
+                nbins=10,
+                color_discrete_sequence=['#3b82f6'],
+                marginal="box"
+            )
+            fig_dist.update_layout(
+                plot_bgcolor='#0f172a',
+                paper_bgcolor='#0f172a',
+                font_color='white'
+            )
             st.plotly_chart(fig_dist, use_container_width=True)
-        
+
         with col_b:
-            st.subheader("🏆 Leaderboard")
-            top_siswa = df[['Skor_Total']].sort_values(by='Skor_Total', ascending=False).head(5)
+            st.subheader("🏆 Top 5 Leaderboard")
+            top_siswa = df[['Skor_Total']].sort_values(
+                by='Skor_Total', 
+                ascending=False
+            ).head(5)
             st.table(top_siswa)
 
+    # TAB 2
     with tab2:
-        st.subheader("Analisis Kesulitan per Item Soal")
+        st.subheader("Analisis Rata-rata per Soal")
         rata_soal = df[soal_cols].mean().reset_index()
         rata_soal.columns = ['Item Soal', 'Rata-rata']
-        
-        # Mengubah gradasi warna menjadi nuansa Red-Purple (Pink)
-        fig_bar = px.bar(rata_soal, x='Item Soal', y='Rata-rata', 
-                         color='Rata-rata', 
-                         color_continuous_scale='RdPu')
-        fig_bar.update_layout(xaxis_tickangle=-45)
+
+        fig_bar = px.bar(
+            rata_soal, 
+            x='Item Soal', 
+            y='Rata-rata',
+            color='Rata-rata',
+            color_continuous_scale='Blues'
+        )
+        fig_bar.update_layout(
+            plot_bgcolor='#0f172a',
+            paper_bgcolor='#0f172a',
+            font_color='white',
+            xaxis_tickangle=-45
+        )
+
         st.plotly_chart(fig_bar, use_container_width=True)
 
+    # TAB 3
     with tab3:
-        st.subheader("AI-Driven Student Profiling")
-        # Clustering K-Means
+        st.subheader("AI Student Clustering")
+
         kmeans = KMeans(n_clusters=3, random_state=42, n_init=10)
         df['Cluster'] = kmeans.fit_predict(df[soal_cols])
-        
-        # Penamaan Cluster
-        map_nama = {0: "Potential", 1: "Advanced", 2: "Standard"} 
+
+        map_nama = {
+            0: "Rising Talent",
+            1: "High Performer",
+            2: "Developing"
+        }
+
         df['Status'] = df['Cluster'].map(map_nama)
 
-        c_pie, c_desc = st.columns([1, 1])
-        with c_pie:
-            # Palet warna custom pink untuk pie chart
-            pink_palette = ['#ff99cc', '#ffccdd', '#ff66b2']
-            fig_pie = px.pie(df, names='Status', hole=0.5, 
-                             color_discrete_sequence=pink_palette)
+        col1, col2 = st.columns(2)
+
+        with col1:
+            fig_pie = px.pie(
+                df,
+                names='Status',
+                hole=0.5,
+                color_discrete_sequence=['#1d4ed8', '#3b82f6', '#60a5fa']
+            )
+            fig_pie.update_layout(
+                plot_bgcolor='#0f172a',
+                paper_bgcolor='#0f172a',
+                font_color='white'
+            )
             st.plotly_chart(fig_pie, use_container_width=True)
-        
-        with c_desc:
-            st.write("#### Insight Strategis")
-            st.success("🌸 **Advanced**: Siswa yang menguasai hampir seluruh materi.")
-            st.warning("🌼 **Standard**: Perlu penguatan pada beberapa topik tertentu.")
-            st.error("🌺 **Potential**: Butuh pendampingan intensif (Remedial).")
+
+        with col2:
+            st.write("### Strategic Insight")
+            st.success("🔥 High Performer: Siswa dengan performa sangat unggul.")
+            st.info("⚡ Rising Talent: Potensi besar, perlu sedikit penguatan.")
+            st.warning("🛠 Developing: Butuh pembinaan dan latihan tambahan.")
 
     if show_raw:
-        st.subheader("🔍 Spreadsheet View")
+        st.subheader("📂 Data Spreadsheet View")
         st.dataframe(df, use_container_width=True)
 
 else:
     st.error("❌ File 'data.xlsx' tidak ditemukan!")
-    st.info("Pastikan kamu sudah mengupload file bernama 'data.xlsx' (huruf kecil semua) ke GitHub atau folder yang sama.")
+    st.info("Pastikan file 'data.xlsx' ada di folder yang sama atau sudah diupload.")
